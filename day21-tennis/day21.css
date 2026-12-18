@@ -1,0 +1,56 @@
+/* Day 21 — Tennis. Everything is scoped to .d21-* so nothing leaks. */
+.d21-loading{padding:18px;text-align:center;color:#8a1b2a;font-style:italic}
+.d21-phrase{background:linear-gradient(135deg,#fff9f2,#fbe0e4)}
+.d21-song button{box-shadow:0 2px 8px rgba(138,27,42,.25)}
+
+.d21-wrap{box-sizing:border-box;width:100%;max-width:100%;margin:10px 0;padding:10px;border-radius:18px;
+  background:linear-gradient(160deg,#fff9f2,#fbe0e4);border:1px solid #f2b0bd;
+  box-shadow:0 6px 18px rgba(138,27,42,.14);font-family:inherit;color:#5a1a24;overflow:hidden}
+.d21-wrap *{box-sizing:border-box;min-width:0}
+.d21-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.d21-head b{font-size:1.1rem;color:#8a1b2a}
+.d21-head i{font-size:.8rem;color:#558b5c}
+
+.d21-score{display:grid;grid-template-columns:1fr auto auto;gap:2px 0;margin-bottom:8px;
+  background:#fffdf8;border:1px solid #f2b0bd;border-radius:12px;padding:6px 10px;font-size:.9rem}
+.d21-score .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d21-score .gm,.d21-score .pt{min-width:38px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.d21-score .gm{color:#8a1b2a}
+.d21-score .pt{background:#f6d98e;border-radius:8px;color:#5a1a24;margin:1px 0 1px 6px}
+.d21-score .hd{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:#558b5c;text-align:center}
+
+.d21-court{position:relative;width:100%;max-width:min(100%,calc(74vh * 360 / 520));margin:0 auto;
+  aspect-ratio:360/520;border-radius:14px;overflow:hidden;background:#7fb584;
+  box-shadow:inset 0 0 0 3px #fff9f2,0 4px 12px rgba(0,0,0,.2);
+  touch-action:none;-webkit-user-select:none;user-select:none}
+.d21-court canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+
+.d21-bubble{position:absolute;left:50%;top:1.5%;transform:translate(-50%,-6px) scale(.92);max-width:88%;
+  background:#fff9f2;color:#8a1b2a;border:2px solid #d62839;border-radius:14px;padding:6px 11px;
+  font-size:clamp(.72rem,3.2vw,.9rem);font-weight:700;line-height:1.25;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:3}
+.d21-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-7px;border:7px solid transparent;
+  border-top-color:#d62839;border-bottom:0}
+.d21-bubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+
+.d21-banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.7);padding:8px 20px;border-radius:999px;
+  background:rgba(138,27,42,.9);color:#f6d98e;font-weight:800;font-size:clamp(1rem,5vw,1.5rem);letter-spacing:.04em;
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:3;
+  box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.d21-banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.d21-banner.hint{background:rgba(255,249,242,.92);color:#8a1b2a;font-size:clamp(.8rem,3.6vw,1rem);top:78%}
+
+.d21-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(251,243,230,.9);z-index:5}
+.d21-overlay[hidden]{display:none}
+.d21-card{max-width:100%;text-align:center;font-size:clamp(.8rem,3.4vw,.95rem);line-height:1.45}
+.d21-card h3{margin:0 0 6px;font-size:clamp(1.1rem,5vw,1.4rem);color:#8a1b2a}
+.d21-card p{margin:6px 0}
+.d21-card .sm{font-size:.82em;color:#558b5c}
+.d21-btn{margin-top:10px;min-height:46px;padding:10px 26px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,#d62839,#8a1b2a);color:#fff9f2;font-size:1rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(138,27,42,.4)}
+.d21-btn:active{transform:scale(.96)}
+.d21-foot{margin:8px 2px 0;font-size:.74rem;text-align:center;color:#8a1b2a;opacity:.8}
+
+@media (min-width:700px){.d21-wrap{padding:14px}}
