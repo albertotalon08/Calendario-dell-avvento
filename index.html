@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#8f1d2c">
+  <title>Principessa's Advent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Nel <head>, dopo styles.css: -->
+    <link rel="stylesheet" href="day1-erasmus/day1.css">
+    <link rel="stylesheet" href="day2-whiplash/day2.css">
+  <link rel="stylesheet" href="day3-eyes/day3.css">
+  <link rel="stylesheet" href="day4-lake/day4.css">
+  <link rel="stylesheet" href="day5-sardegna/day5.css">
+
+  <link rel="stylesheet" href="day6-mikolajki/day6.css">
+  
+  <link rel="stylesheet" href="day7-timeline/day7.css">
+  <link rel="stylesheet" href="day8-natale/day8.css">
+  <link rel="stylesheet" href="day9-moto/day9.css">
+  <link rel="stylesheet" href="day10-pobiedziska/day10.css">
+  <link rel="stylesheet" href="day11-us/day11.css">
+  <link rel="stylesheet" href="day12-mall/day12.css">
+  <link rel="stylesheet" href="day13-lucia/day13.css">
+  <link rel="stylesheet" href="day14-puzzle/day14.css">
+  <link rel="stylesheet" href="day15-future/day15.css">
+  <link rel="stylesheet" href="day16-music/day16.css">
+  <link rel="stylesheet" href="day17-warsaw/day17.css">
+  <link rel="stylesheet" href="day18-nonno/day18.css">
+  <link rel="stylesheet" href="day19-wigilia/day19.css">
+  <link rel="stylesheet" href="day20-wordle/day20.css">
+  <link rel="stylesheet" href="day21-tennis/day21.css">
+  <link rel="stylesheet" href="day22-arrival/day22.css">
+  <link rel="stylesheet" href="day23-eve/day23.css">
+  <link rel="stylesheet" href="day24-wigilia/day24.css">
+  
+  
+  
+  
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- GIORNO 1: CORONA (Oro e Velluto Rosso) -->
+      <symbol id="i-crown" viewBox="0 0 64 64">
+        <!-- Velluto interno -->
+        <path d="M12 42 L18 22 L32 32 L46 22 L52 42 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Struttura oro -->
+        <path d="M8 46 C8 42 15 40 32 40 C49 40 56 42 56 46 L54 52 C54 56 10 56 10 52 Z" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M12 42 L18 18 L32 30 L46 18 L52 42" fill="none" stroke="#f6d98e" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Perle sulle punte -->
+        <circle cx="18" cy="18" r="3" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <circle cx="46" cy="18" r="3" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <circle cx="32" cy="30" r="4" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <!-- Gemme sul bordo -->
+        <circle cx="20" cy="47" r="2" fill="#d62839"/>
+        <circle cx="32" cy="47" r="3" fill="#d62839"/>
+        <circle cx="44" cy="47" r="2" fill="#d62839"/>
+      </symbol>
+
+      <!-- GIORNO 2: TAMBURO -->
+      <symbol id="i-drum" viewBox="0 0 64 64">
+        <path d="M12 24 v20 c0 6 9 10 20 10 s20 -4 20 -10 V24 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <ellipse cx="32" cy="24" rx="20" ry="8" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M15 32 l5.5 13 5.5 -13 6 13 6 -13 5.5 13 5.5 -13" stroke="#f6d98e" stroke-width="2" fill="none"/>
+        <!-- Bacchette -->
+        <path d="M14 8 l16 16 M50 8 L34 24" stroke="#f6d98e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="14" cy="8" r="2" fill="#8a1b2a"/>
+        <circle cx="50" cy="8" r="2" fill="#8a1b2a"/>
+      </symbol>
+
+      <!-- GIORNO 3: FACCINA CHE RIDE -->
+      
+
+<!-- Dentro <defs>, al posto di <symbol id="i-face" ...>: -->
+<symbol id="i-blue-eyes" viewBox="0 0 64 64">
+  <!-- Occhio sinistro -->
+  <path d="M5 32 Q18 17 31 32 Q18 47 5 32 Z" fill="#fbf3e6" stroke="#144b82" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="18" cy="32" r="9.5" fill="#2b8cee" stroke="#144b82" stroke-width="1.4"/>
+  <circle cx="18" cy="32" r="6.5" fill="#63c5ff"/>
+  <circle cx="18" cy="32" r="3.4" fill="#0b1d33"/>
+  <circle cx="15.2" cy="29.2" r="2.2" fill="#ffffff"/>
+  <circle cx="20.6" cy="34.4" r="1.1" fill="#e0f4ff"/>
+  <!-- Ciglia sinistre -->
+  <path d="M9 24 L6 20 M14 21 L12 16 M20 20 L20 15 M25 22 L27 17" stroke="#144b82" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Occhio destro -->
+  <path d="M33 32 Q46 17 59 32 Q46 47 33 32 Z" fill="#fbf3e6" stroke="#144b82" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="46" cy="32" r="9.5" fill="#2b8cee" stroke="#144b82" stroke-width="1.4"/>
+  <circle cx="46" cy="32" r="6.5" fill="#63c5ff"/>
+  <circle cx="46" cy="32" r="3.4" fill="#0b1d33"/>
+  <circle cx="43.2" cy="29.2" r="2.2" fill="#ffffff"/>
+  <circle cx="48.6" cy="34.4" r="1.1" fill="#e0f4ff"/>
+  <!-- Ciglia destre -->
+  <path d="M39 22 L37 17 M44 20 L44 15 M50 21 L52 16 M55 24 L58 20" stroke="#144b82" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+
+
+
+      <!-- FIORE (decorazione) -->
+      <symbol id="i-blossom" viewBox="0 0 64 64">
+        <g fill="#f2b0bd">
+          <circle cx="0" cy="-5" r="4"/>
+          <circle cx="4.7" cy="-1.5" r="4"/>
+          <circle cx="3" cy="4" r="4"/>
+          <circle cx="-3" cy="4" r="4"/>
+          <circle cx="-4.7" cy="-1.5" r="4"/>
+        </g>
+        <circle r="2.5" fill="#f6d98e"/>
+      </symbol>
+
+      
+      <!-- GIORNO 4: LAGO (5-minutes-lake) -->
+      <symbol id="i-lake" viewBox="0 0 64 64">
+        <!-- Colline / Sponda lontana -->
+        <path d="M6 34 Q18 22 32 30 Q46 20 58 34 Z" fill="#9fd096" stroke="#2f623c" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Specchio d'acqua del lago -->
+        <path d="M6 34 H58 C58 48 48 56 32 56 C16 56 6 48 6 34 Z" fill="#63c5ff" stroke="#144b82" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- Riflessi / Onde -->
+        <path d="M16 40 Q24 38 32 40 T48 40" fill="none" stroke="#fbf3e6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 47 Q32 45 42 47" fill="none" stroke="#fbf3e6" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Canneto (Saw-sedge) a sinistra e destra -->
+        <path d="M12 46 L10 30 M15 47 L15 28 M18 46 L20 32" stroke="#2f623c" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M48 46 L46 31 M51 47 L52 29" stroke="#2f623c" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Sole / Bagliore -->
+        <circle cx="46" cy="15" r="4.5" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+      </symbol>
+
+      <!-- GIORNO 5: TORRE -->
+      <symbol id="i-tower" viewBox="0 0 64 64">
+        <circle cx="50" cy="14" r="6" fill="#f6d98e"/>
+        <path d="M23 17 h5 v6 h2 v-6 h4 v6 h2 v-6 h5 v10 H23 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <path d="M22 27 h20 l3 26 H19 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="30" y="33" width="4" height="8" rx="2" fill="#d62839"/>
+        <path d="M28 53 v-5 a4 4 0 0 1 8 0 v5 Z" fill="#d62839"/>
+        <path d="M6 56 q6 -5 12 0 t12 0 t12 0 t12 0" stroke="#f6d98e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- GIORNO 6: CALZA (con maglia e pelliccia) -->
+      <symbol id="i-boot" viewBox="0 0 64 64">
+        <path d="M22 18 h16 v16 l14 8 a4 4 0 0 1 2 3.5 v3.5 a3 3 0 0 1 -3 3 H22 a3 3 0 0 1 -3 -3 V18 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Bordo in pelliccia -->
+        <path d="M18 10 h24 v8 a4 4 0 0 1 -4 4 H22 a4 4 0 0 1 -4 -4 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <!-- Ricamo albero -->
+        <path d="M32 22 l4 6 h-8 Z M32 26 l5 7 h-10 Z M30 34 h4 v3 h-4 Z" fill="#9fd096" stroke="#558b5c" stroke-width="0.8"/>
+        <!-- Tallone e punta scuri -->
+        <path d="M19 45 h20 v4 h-20 Z" fill="#8a1b2a" opacity="0.3"/>
+        <path d="M48 42 q6 2 6 7 h-6 Z" fill="#8a1b2a" opacity="0.3"/>
+      </symbol>
+
+      <!-- GIORNO 7: PERCORSO -->
+      <symbol id="i-route" viewBox="0 0 64 64">
+        <path d="M12 52 C12 30 48 42 48 20" stroke="#8a1b2a" stroke-width="3" stroke-dasharray="2 6" fill="none" stroke-linecap="round"/>
+        <circle cx="12" cy="52" r="5" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M48 6 A10 10 0 0 0 38 16 C38 24 48 36 48 36 S58 24 58 16 A10 10 0 0 0 48 6 Z" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.5"/>
+        <circle cx="48" cy="16" r="4" fill="#d62839"/>
+      </symbol>
+
+      <!-- GIORNO 8: PANETTONE -->
+      <symbol id="i-panettone" viewBox="0 0 64 64">
+        <path d="M12 42 C12 20 24 12 32 12 C40 12 52 20 52 42 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <circle cx="24" cy="30" r="2.5" fill="#8a5a3c"/>
+        <circle cx="40" cy="28" r="2.5" fill="#8a5a3c"/>
+        <circle cx="32" cy="36" r="2.5" fill="#8a5a3c"/>
+        <rect x="10" y="42" width="44" height="12" rx="2" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <rect x="10" y="46" width="44" height="3" fill="#f6d98e"/>
+      </symbol>
+
+      <!-- GIORNO 9: MOTO (Scarico, raggi, faro) -->
+      <symbol id="i-moto" viewBox="0 0 64 64">
+        <!-- Ruote -->
+        <circle cx="16" cy="48" r="10" fill="none" stroke="#8a1b2a" stroke-width="5"/>
+        <circle cx="16" cy="48" r="4" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+        <circle cx="48" cy="48" r="10" fill="none" stroke="#8a1b2a" stroke-width="5"/>
+        <circle cx="48" cy="48" r="4" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+        <!-- Corpo -->
+        <path d="M16 48 L28 32 H44 L52 48 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M28 32 L32 24 H42 L44 32 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <!-- Scarico -->
+        <path d="M42 44 L52 44" stroke="#8a1b2a" stroke-width="3" stroke-linecap="round"/>
+        <!-- Manubrio e faro -->
+        <path d="M46 28 L54 18 H58" stroke="#8a1b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="58" cy="18" r="3" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+      </symbol>
+
+      <!-- GIORNO 10: CASA -->
+      <symbol id="i-house" viewBox="0 0 64 64">
+        <rect x="14" y="30" width="36" height="23" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M8 32 L32 10 L56 32 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="42" y="12" width="6" height="12" fill="#8a1b2a"/>
+        <path d="M28 53 v-8 a4 4 0 0 1 8 0 v8 Z" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+        <rect x="18" y="36" width="6" height="6" rx="1" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+        <rect x="40" y="36" width="6" height="6" rx="1" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+      </symbol>
+
+      <!-- GIORNO 11: QUIZ -->
+      <symbol id="i-quiz" viewBox="0 0 64 64">
+        <path d="M10 10 h44 a4 4 0 0 1 4 4 v26 a4 4 0 0 1 -4 4 H30 l-12 10 V44 H10 a4 4 0 0 1 -4 -4 V14 a4 4 0 0 1 4 -4 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <text x="32" y="38" text-anchor="middle" font-size="32" font-weight="bold" font-family="Playfair Display" fill="#d62839">?</text>
+      </symbol>
+
+      <!-- GIORNO 12: SHOPPING BAG (Dettagliata) -->
+      <symbol id="i-bag" viewBox="0 0 64 64">
+        <!-- Manici -->
+        <path d="M22 26 V16 a10 10 0 0 1 20 0 v10" fill="none" stroke="#8a1b2a" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Corpo borsa -->
+        <path d="M12 26 h40 l4 30 H8 Z" fill="#f2b0bd" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Pieghe -->
+        <path d="M22 26 L24 56 M42 26 L40 56" stroke="#8a1b2a" stroke-width="1" opacity="0.4"/>
+        <!-- Logo cuore -->
+        <path d="M32 48 c-6 -4 -10 -8 -10 -12 a4 4 0 0 1 8 -1 a4 4 0 0 1 8 1 c0 4 -4 8 -6 12 Z" fill="#d62839"/>
+      </symbol>
+
+      <!-- GIORNO 13: CANDELA -->
+      <symbol id="i-candle" viewBox="0 0 64 64">
+        <path d="M32 6 Q40 18 40 22 A8 8 0 0 1 24 22 Q24 18 32 6 Z" fill="#f6d98e" stroke="#d62839" stroke-width="1"/>
+        <path d="M32 14 Q36 22 36 24 A4 4 0 0 1 28 24 Q28 22 32 14 Z" fill="#d62839"/>
+        <rect x="24" y="30" width="16" height="24" rx="2" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M24 36 h16 M24 42 h16" stroke="#9fd096" stroke-width="2"/>
+        <ellipse cx="32" cy="54" rx="18" ry="4" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.5"/>
+      </symbol>
+
+      <!-- GIORNO 14: PUZZLE -->
+      <symbol id="i-puzzle" viewBox="0 0 64 64">
+        <path d="M11 17 h13 a5.5 5.5 0 1 1 11 0 h13 v13 a5.5 5.5 0 1 0 0 11 v13 H35 v-2 a5.5 5.5 0 1 0 -11 0 v2 H11 V41 a5.5 5.5 0 1 1 0 -11 z" fill="#f2b0bd" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M32 45.5 s-8 -4.5 -8 -9.8 a4 4 0 0 1 8 -1.4 a4 4 0 0 1 8 1.4 c0 5.3 -8 9.8 -8 9.8 z" fill="#d62839"/>
+      </symbol>
+
+      <!-- GIORNO 15: MAPPA -->
+      <symbol id="i-map" viewBox="0 0 64 64">
+        <path d="M8 18 l16 -6 l16 6 l16 -6 v36 l-16 6 l-16 -6 l-16 6 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M24 12 v36 M40 18 v36" stroke="#8a1b2a" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="M41 15 a10 10 0 0 0 -10 10 c0 9 10 21.5 10 21.5 s10 -12.5 10 -21.5 a10 10 0 0 0 -10 -10 Z" fill="#d62839"/>
+        <circle cx="41" cy="25" r="4" fill="#f6d98e"/>
+      </symbol>
+
+      <!-- GIORNO 16: NOTA MUSICALE (Doppia croma) -->
+      <symbol id="i-note" viewBox="0 0 64 64">
+        <!-- Gambi -->
+        <path d="M24 16 v30 M48 12 v30" stroke="#8a1b2a" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Beam (traverso) -->
+        <path d="M24 16 L48 12 L48 20 L24 24 Z" fill="#8a1b2a"/>
+        <!-- Teste delle note -->
+        <ellipse cx="16" cy="46" rx="9" ry="6" transform="rotate(-20 16 46)" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <ellipse cx="40" cy="42" rx="9" ry="6" transform="rotate(-20 40 42)" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <!-- Sparkle -->
+        <path d="M52 28 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5 Z" fill="#f6d98e"/>
+      </symbol>
+
+      <!-- GIORNO 17: CASTELLO -->
+       <!-- GIORNO 17: TORRE DI VARSAVIA (Palazzo della Cultura e della Scienza) -->
+<symbol id="i-castle" viewBox="0 0 64 64">
+  <!-- Base larga -->
+  <rect x="12" y="46" width="40" height="10" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+  <!-- Corpo principale -->
+  <rect x="18" y="30" width="28" height="16" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+  <!-- Livello mediano -->
+  <rect x="23" y="20" width="18" height="10" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+  <!-- Torretta superiore -->
+  <rect x="28" y="12" width="8" height="8" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+  <!-- Guglia rossa -->
+  <path d="M32 2 L34.5 12 H29.5 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1"/>
+  <!-- Porta d'ingresso -->
+  <path d="M29 56 v-4 a3 3 0 0 1 6 0 v4 Z" fill="#d62839"/>
+  <!-- Finestre corpo principale -->
+  <rect x="21" y="34" width="2.5" height="4" fill="#f6d98e"/>
+  <rect x="26" y="34" width="2.5" height="4" fill="#f6d98e"/>
+  <rect x="31" y="34" width="2.5" height="4" fill="#f6d98e"/>
+  <rect x="36" y="34" width="2.5" height="4" fill="#f6d98e"/>
+  <rect x="41" y="34" width="2.5" height="4" fill="#f6d98e"/>
+  <!-- Finestre livello mediano -->
+  <rect x="26" y="24" width="2" height="3" fill="#f6d98e"/>
+  <rect x="31" y="24" width="2" height="3" fill="#f6d98e"/>
+  <rect x="36" y="24" width="2" height="3" fill="#f6d98e"/>
+  <!-- Finestre torretta -->
+  <rect x="30" y="15" width="2" height="3" fill="#f6d98e"/>
+  <rect x="33" y="15" width="2" height="3" fill="#f6d98e"/>
+</symbol>
+      
+
+
+      <!-- GIORNO 18: CHAT -->
+       <!-- GIORNO 18: MACCHINA CHE VA PER STRADA -->
+<symbol id="i-car" viewBox="0 0 64 64">
+  <!-- Strada -->
+  <path d="M4 56 H60" stroke="#8a1b2a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M10 60 H16 M24 60 H30 M38 60 H44 M52 60 H56"
+        stroke="#f6d98e" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Linee di velocità -->
+  <path d="M2 38 H10 M4 44 H8" stroke="#f6d98e" stroke-width="2"
+        stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Corpo auto -->
+  <path d="M10 48 L12 38 Q13 34 18 34 H46 Q51 34 52 38 L54 48
+           Q54 50 52 50 H12 Q10 50 10 48 Z"
+        fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"
+        stroke-linejoin="round"/>
+
+  <!-- Abitacolo -->
+  <path d="M20 34 L24 24 H40 L46 34 Z"
+        fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"
+        stroke-linejoin="round"/>
+  <path d="M32 24 V34" stroke="#8a1b2a" stroke-width="1"/>
+
+  <!-- Faro anteriore e fanale posteriore -->
+  <circle cx="52.5" cy="42" r="1.8" fill="#f6d98e"/>
+  <rect x="11" y="41" width="2" height="3" rx="0.5" fill="#f6d98e"/>
+
+  <!-- Ruote -->
+  <circle cx="20" cy="50" r="6.5" fill="#8a1b2a"/>
+  <circle cx="20" cy="50" r="2.5" fill="#f6d98e"/>
+  <circle cx="46" cy="50" r="6.5" fill="#8a1b2a"/>
+  <circle cx="46" cy="50" r="2.5" fill="#f6d98e"/>
+</symbol>
+      
+
+      <!-- GIORNO 19: BABBO NATALE -->
+      <symbol id="i-santa" viewBox="0 0 64 64">
+        <path d="M16 30 C16 17 24 10 36 10 c8 0 14 6 14 13 v7 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <circle cx="50" cy="14" r="5" fill="#fbf3e6"/>
+        <path d="M19 34 h26 v8 c0 8 -6 14 -13 14 s-13 -6 -13 -14 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <path d="M17 40 c-3 8 1 18 15 19 c14 -1 18 -11 15 -19 c-3 3 -6 3 -9 2 c-3 2 -8 2 -11 0 c-3 1 -7 1 -10 -2 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <rect x="12" y="26" width="40" height="9" rx="4" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <circle cx="27" cy="40" r="2" fill="#8a1b2a"/>
+        <circle cx="37" cy="40" r="2" fill="#8a1b2a"/>
+        <circle cx="32" cy="44" r="3" fill="#d62839"/>
+      </symbol>
+
+      <!-- GIORNO 20: GRIGLIA WORDLE -->
+      <symbol id="i-grid" viewBox="0 0 64 64">
+        <rect x="8" y="8" width="14" height="14" rx="2" fill="#9fd096"/>
+        <rect x="25" y="8" width="14" height="14" rx="2" fill="#f6d98e"/>
+        <rect x="42" y="8" width="14" height="14" rx="2" fill="#f2b0bd"/>
+        <rect x="8" y="25" width="14" height="14" rx="2" fill="#f2b0bd"/>
+        <rect x="25" y="25" width="14" height="14" rx="2" fill="#9fd096"/>
+        <rect x="42" y="25" width="14" height="14" rx="2" fill="#fbf3e6"/>
+        <rect x="8" y="42" width="14" height="14" rx="2" fill="#fbf3e6"/>
+        <rect x="25" y="42" width="14" height="14" rx="2" fill="#fbf3e6"/>
+        <rect x="42" y="42" width="14" height="14" rx="2" fill="#f6d98e"/>
+      </symbol>
+
+      <!-- GIORNO 21: LUNA -->
+       <!-- GIORNO 21: RACCHETTA DA TENNIS -->
+<symbol id="i-tennis" viewBox="0 0 64 64">
+  <g transform="rotate(32 32 32)">
+    <!-- Piatto della cordatura -->
+    <ellipse cx="32" cy="20" rx="11" ry="14" fill="#fbf3e6"/>
+
+    <!-- Cordatura -->
+    <g stroke="#8a1b2a" stroke-width="0.8" opacity="0.7">
+      <path d="M23 12 H41 M21.5 16 H42.5 M21 20 H43 M21.5 24 H42.5 M23 28 H41"/>
+      <path d="M26 8.4 V31.6 M32 6 V34 M38 8.4 V31.6"/>
+    </g>
+
+    <!-- Telaio testa -->
+    <ellipse cx="32" cy="20" rx="11" ry="14" fill="none"
+             stroke="#d62839" stroke-width="3"/>
+
+    <!-- Gola -->
+    <path d="M26 32.5 L30 40 M38 32.5 L34 40"
+          stroke="#d62839" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Manico -->
+    <rect x="29.5" y="38" width="5" height="18" rx="2.5"
+          fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.2"/>
+
+    <!-- Impugnatura -->
+    <rect x="29" y="46" width="6" height="11" rx="2" fill="#8a1b2a"/>
+    <path d="M29.5 49 H34.5 M29.5 52 H34.5"
+          stroke="#f6d98e" stroke-width="0.9"/>
+  </g>
+
+  <!-- Pallina da tennis -->
+  <circle cx="50" cy="49" r="5.5" fill="#cfe5c8" stroke="#2f623c" stroke-width="1.2"/>
+  <path d="M45.5 46.5 Q50 49 45.5 51.5 M54.5 46.5 Q50 49 54.5 51.5"
+        fill="none" stroke="#fbf3e6" stroke-width="1.1"/>
+</symbol>
+      
+
+      <!-- GIORNO 22: AEROPLANO -->
+      <symbol id="i-plane" viewBox="0 0 64 64">
+        <path d="M56 8 L8 28 L24 34 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M56 8 L24 34 L28 50 Z" fill="#f2b0bd" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M28 50 L36 40 L24 34 Z" fill="#d62839" stroke="#8a1b2a" stroke-width="1"/>
+      </symbol>
+
+      <!-- GIORNO 23: REGALO -->
+      <symbol id="i-gift" viewBox="0 0 64 64">
+        <rect x="14" y="30" width="36" height="23" rx="2" fill="#d62839" stroke="#8a1b2a" stroke-width="1.5"/>
+        <rect x="10" y="23" width="44" height="10" rx="2" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.5"/>
+        <rect x="28" y="23" width="8" height="30" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1"/>
+        <path d="M32 23 C20 5 10 15 23 23 Z M32 23 C44 5 54 15 41 23 Z" fill="#fbf3e6" stroke="#8a1b2a" stroke-width="1.5"/>
+        <circle cx="32" cy="23" r="4" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1"/>
+      </symbol>
+
+      <!-- GIORNO 24: STELLA -->
+      <symbol id="i-star" viewBox="0 0 64 64">
+        <path d="M32 6 L40 24 L58 26 L44 38 L48 56 L32 46 L16 56 L20 38 L6 26 L24 24 Z" fill="#f6d98e" stroke="#8a1b2a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M32 16 L37 27 L48 28 L39 35 L42 46 L32 40 L22 46 L25 35 L16 28 L27 27 Z" fill="#d62839"/>
+      </symbol>
+
+    
+
+      <!-- DECORAZIONE HOLLY -->
+      <symbol id="i-holly" viewBox="0 0 64 64">
+        <path d="M32 16 c-9 -4 -20 -1 -22 9 c7 2 14 0 20 -5 c-5 7 -7 15 -2 22 c6 -5 9 -13 8 -21 c5 5 12 7 19 5 c-2 -10 -13 -13 -23 -9 z" fill="#9fd096"/>
+        <circle cx="32" cy="36" r="4" fill="#f6d98e"/>
+        <circle cx="27" cy="40" r="3.4" fill="#f2b0bd"/>
+        <circle cx="37" cy="40" r="3.4" fill="#f2b0bd"/>
+      </symbol>
+
+      <!-- LUCCHETTO -->
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="decor-layer" id="decor" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <section id="gate">
+    <h1>Cześć, principessa ❄️</h1>
+    <p>Before the first window opens, one question.</p>
+    <div class="card" id="gcard">
+      <div class="q">Co kocha twój bejbisek?</div>
+      <input id="pw" autocomplete="off" autocapitalize="none" placeholder="…">
+      <button class="go" id="ok">OK</button>
+      <div id="msg" class="gate-msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main id="home" hidden>
+    <header>
+      <h1>Principessa's Advent</h1>
+      <p>Twenty-two mornings, from Sardinia to Pobiedziska</p>
+    </header>
+
+    <!-- Player Audio per la Home -->
+    <div class="home-audio">
+      <button id="playHomeAudio" class="play-btn">▶</button>
+      <div class="meta">
+        <b>Our melody</b>
+        <i>Tap play to listen while you explore</i>
+      </div>
+      <audio id="homeAudio" src="assets/song-home.mp3" loop></audio>
+    </div>
+
+    <div class="bar">
+      <span class="chip" id="dayChip"></span>
+      <div class="bar-actions">
+        <span class="admin-badge" id="adminBadge" hidden>Admin mode</span>
+        <button class="chip" id="bk">Collection <span id="cnt">0</span>/24</button>
+      </div>
+    </div>
+
+    <section class="hero" aria-label="Santa Barbara bouquet">
+      <svg id="vase" viewBox="0 0 220 220" aria-label="Your bouquet"></svg>
+      <small id="vcap"></small>
+    </section>
+
+    <section class="flight-timeline" id="flightTimeline" aria-label="Journey timeline from Villaputzu to Pobiedziska">
+      <div class="flight-endpoints">
+        <span class="place">Villaputzu</span>
+        <span class="flight-status" id="flightStatus"></span>
+        <span class="place">Pobiedziska · 22 Dec</span>
+      </div>
+      <div class="flight-track">
+        <div class="flight-fill" id="flightFill"></div>
+        <div class="flight-plane" id="flightPlane" aria-hidden="true">✈️</div>
+      </div>
+    </section>
+
+    <div class="grid" id="grid"></div>
+    
+  </main>
+
+  <div id="modal" role="dialog" aria-modal="true">
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="day1-erasmus/day1.js"></script>
+  <script src="day2-whiplash/day2.js"></script>
+  <script src="day2-whiplash/game2.js"></script>
+  <script src="day3-eyes/day3.js"></script>
+  <script src="day4-lake/day4.js"></script>
+  <script src="day5-sardegna/day5.js"></script>
+  <script src="day5-sardegna/sardegna-data.js"></script>
+  <script src="day5-sardegna/sardegna-game.js"></script>
+
+  <script src="day6-mikolajki/day6.js"></script>
+  <script src="day6-mikolajki/game6.js"></script>
+
+  <script src="day7-timeline/day7.js"></script>
+  <script src="day7-timeline/game7.js"></script>
+
+  <script src="day8-natale/day8.js"></script>
+  <script src="day8-natale/game8.js"></script>
+
+  <script src="day9-moto/day9.js"></script>
+  <script src="day9-moto/game9.js"></script>
+
+  <script src="day10-pobiedziska/day10.js"></script>
+  <script src="day10-pobiedziska/game10.js"></script>
+
+  <script src="day11-us/day11.js"></script>
+  <script src="day12-mall/day12.js"></script>
+  <script src="day13-lucia/day13.js"></script>
+  <script src="day14-puzzle/day14.js"></script>
+  <script src="day15-future/day15.js"></script>
+  <script src="day16-music/day16.js"></script>
+  <script src="day17-warsaw/day17.js"></script>
+  <script src="day18-nonno/day18.js"></script>
+  <script src="day19-wigilia/day19.js"></script>
+  <script src="day20-wordle/day20.js"></script>
+  <script src="day21-tennis/day21.js"></script>
+  <script src="day22-arrival/day22.js"></script>
+  <script src="day23-eve/day23.js"></script>
+  <script src="day24-wigilia/day24.js"></script>
+
+  <script src="day11-us/game11.js"></script>
+  <script src="day12-mall/game12.js"></script>
+  <script src="day13-lucia/game13.js"></script>
+  <script src="day14-puzzle/game14.js"></script>
+  <script src="day15-future/game15.js"></script>
+  <script src="day16-music/game16.js"></script>
+  <script src="day17-warsaw/game17.js"></script>
+  <script src="day18-nonno/game18.js"></script>
+  <script src="day19-wigilia/game19.js"></script>
+  <script src="day20-wordle/game20.js"></script>
+  <script src="day21-tennis/game21.js"></script>
+  <script src="day22-arrival/game22.js"></script>
+  <script src="day23-eve/activity23.js"></script>
+  <script src="day24-wigilia/game24.js"></script>
+  
+  
+ 
+  
+
+</body>
+</html>
