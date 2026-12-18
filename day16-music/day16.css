@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;600;700&display=swap');
+
+/* =========================================================
+   Day 16 — Music Day · palette: bordeaux notte + crema + rosa + oro
+   ========================================================= */
+
+.d16-loading {
+  padding: 22px 10px;
+  text-align: center;
+  font-weight: 600;
+  color: #8a6a72;
+  background: #fff9f2;
+  border-radius: 16px;
+}
+
+/* ---------- wrapper notturno ---------- */
+.d16-game-wrap {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  padding: 16px 12px 18px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff9f2;
+  background:
+    radial-gradient(700px 380px at 50% -10%, #a8283a 0%, transparent 60%),
+    linear-gradient(180deg, #8a1b2a 0%, #5a1020 55%, #3a0d18 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(246, 217, 142, 0.18),
+    0 10px 28px rgba(60, 15, 25, 0.35);
+}
+
+/* pulviscolo "neve" soffice */
+.d16-game-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.6px 1.6px at 78% 18%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1.2px 1.2px at 42% 62%, rgba(255,255,255,.40), transparent),
+    radial-gradient(1.6px 1.6px at 88% 74%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1.2px 1.2px at 22% 84%, rgba(255,255,255,.40), transparent),
+    radial-gradient(1.2px 1.2px at 64% 42%, rgba(255,255,255,.35), transparent);
+  opacity: .85;
+  animation: d16Twinkle 4.5s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes d16Twinkle {
+  from { opacity: .5; }
+  to   { opacity: 1; }
+}
+
+/* ---------- cuoricini ---------- */
+.d16-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.d16-heart {
+  position: absolute;
+  bottom: -30px;
+  font-size: 1.4rem;
+  animation: d16Rise 2.4s ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes d16Rise {
+  to { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+}
+
+/* ---------- card crema ---------- */
+.d16-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 249, 242, 0.97);
+  color: #2a1a20;
+  border-radius: 20px;
+  padding: 16px 12px 16px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.30),
+    0 0 0 4px rgba(251, 224, 228, 0.55);
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- screens ---------- */
+.d16-screen[hidden] { display: none; }
+
+/* ---------- tipografia ---------- */
+.d16-title,
+.d16-final-title {
+  font-family: "Mountains of Christmas", "Brush Script MT", cursive;
+  font-weight: 700;
+  line-height: 1;
+  color: #8a1b2a;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.d16-title {
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+}
+.d16-final-title { font-size: 1.7rem; }
+
+.d16-sub {
+  font-size: .92rem;
+  color: #7a5a62;
+  margin: 4px 0 10px;
+  line-height: 1.4;
+}
+
+.d16-intro-emoji { font-size: 2.4rem; margin: 0 0 4px; }
+
+/* ---------- rules ---------- */
+.d16-rules {
+  list-style: none;
+  text-align: left;
+  margin: 12px auto 14px;
+  padding: 0;
+  max-width: 340px;
+  font-size: .88rem;
+  line-height: 1.45;
+  color: #4a2a30;
+}
+.d16-rules li {
+  position: relative;
+  padding: 6px 0 6px 28px;
+}
+.d16-rules li::before {
+  content: "🎁";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-size: .9rem;
+}
+
+/* ---------- buttons ---------- */
+.d16-btn {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: .95rem;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  background: #d62839;
+  color: #fff9f2;
+  box-shadow: 0 4px 0 #8a1b2a;
+  transition: transform .12s, box-shadow .12s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.d16-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8a1b2a;
+}
+.d16-btn-soft {
+  background: #558b5c;
+  box-shadow: 0 4px 0 #2f5a36;
+}
+.d16-btn-soft:active { box-shadow: 0 1px 0 #2f5a36; }
+
+.d16-btn:focus-visible,
+.d16-answer input:focus-visible {
+  outline: 3px solid #f6d98e;
+  outline-offset: 3px;
+}
+
+/* ---------- ghirlanda ---------- */
+.d16-lights {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto 6px;
+  display: block;
+  overflow: visible;
+}
+.d16-bulb { transition: fill .4s, filter .4s, opacity .4s; }
+.d16-bulb.pending { fill: rgba(255, 255, 255, .16); opacity: .6; }
+.d16-bulb.missed  { fill: rgba(255, 255, 255, .38); opacity: .6; }
+.d16-bulb.current { animation: d16Glow 1.4s ease-in-out infinite; }
+.d16-bulb.won     { fill: #f6d98e; filter: drop-shadow(0 0 6px #f6d98e); }
+
+@keyframes d16Glow {
+  50% { filter: drop-shadow(0 0 8px currentColor); opacity: .85; }
+}
+
+/* ---------- meta ---------- */
+.d16-meta {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #5a4a50;
+  margin: 4px 0 10px;
+}
+.d16-meta b { color: #d62839; }
+
+/* ---------- player ---------- */
+.d16-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.d16-play {
+  flex: 0 0 auto;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: #f2b0bd;
+  color: #4a1a24;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c98a96;
+  transition: transform .12s, box-shadow .12s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.d16-play:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #c98a96;
+}
+.d16-play:focus-visible {
+  outline: 3px solid #f6d98e;
+  outline-offset: 3px;
+}
+
+.d16-track-wrap { flex: 1 1 auto; min-width: 0; }
+
+.d16-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: #efe6e0;
+  overflow: hidden;
+}
+.d16-unlocked {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #f2b0bd;
+  border-radius: 999px;
+  transition: width .4s;
+}
+.d16-head {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #f2b0bd, #d62839);
+  border-radius: 999px;
+  width: 0;
+}
+.d16-tick {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: rgba(90, 40, 50, .25);
+}
+.d16-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: .7rem;
+  font-weight: 700;
+  color: #8a7a80;
+}
+
+/* ---------- answer ---------- */
+.d16-answer {
+  display: flex;
+  gap: 8px;
+}
+.d16-answer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid #efe6e0;
+  background: #fff;
+  color: #2a1a20;
+  box-sizing: border-box;
+}
+.d16-answer input:focus {
+  border-color: #d62839;
+  outline: none;
+}
+.d16-answer .d16-btn {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  font-size: .9rem;
+}
+
+/* ---------- feedback ---------- */
+.d16-feedback {
+  margin-top: 10px;
+  min-height: 60px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: .9rem;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: transparent;
+  color: #4a2a30;
+}
+.d16-feedback.d16-bad {
+  background: #ffe3e4;
+  color: #8a1b2a;
+  animation: d16Shake .4s;
+}
+.d16-feedback.d16-good {
+  background: #e4f4ec;
+  color: #2f5a36;
+  animation: d16Pop .4s;
+}
+.d16-feedback .d16-small {
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .85;
+}
+
+@keyframes d16Shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@keyframes d16Pop {
+  0% { transform: scale(.92); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- reveal ---------- */
+.d16-reveal {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff0f3;
+}
+.d16-reveal .d16-label {
+  font-size: .78rem;
+  font-weight: 600;
+  color: #9a7a82;
+  margin: 0;
+}
+.d16-reveal-title {
+  font-family: "Mountains of Christmas", "Brush Script MT", cursive;
+  font-size: 1.6rem;
+  color: #8a1b2a;
+  margin: 2px 0 6px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.d16-reveal-note {
+  font-size: .85rem;
+  color: #4a2a30;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+/* ---------- final ---------- */
+.d16-score {
+  font-family: "Mountains of Christmas", "Brush Script MT", cursive;
+  font-size: 2.8rem;
+  color: #d62839;
+  line-height: 1;
+  margin: 8px 0 2px;
+}
+.d16-recap {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  text-align: left;
+  font-size: .85rem;
+}
+.d16-recap li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #3a1a20;
+}
+.d16-recap li:nth-child(odd) { background: #fbf3e6; }
+.d16-final-msg {
+  margin: 10px 0 14px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #5a3a42;
+  line-height: 1.45;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .d16-game-wrap::before,
+  .d16-feedback.d16-bad,
+  .d16-feedback.d16-good,
+  .d16-bulb.current,
+  .d16-heart { animation: none; }
+  .d16-heart { display: none; }
+}
