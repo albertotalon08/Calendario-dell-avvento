@@ -1,0 +1,243 @@
+/* ============================================================
+   Day 14 — The puzzle day (Light Theme - Match Day 10)
+   ============================================================ */
+
+/* --- Wrapper gioco con palette allineata al Giorno 10 --- */
+.d14-wrap {
+  /* Palette ufficiale del calendario */
+  --d14-ivory:        #fbf3e6;
+  --d14-ivory-light:  #fff9f2;
+  --d14-crimson:      #d62839;
+  --d14-crimson-dark: #8a1b2a;
+  --d14-gold:         #f6d98e;
+  --d14-gold-dark:    #e5c15a;
+  --d14-green:        #558b5c;
+  --d14-rose:         #fbe0e4;
+  --d14-ink:          #3a2023;
+  --d14-muted:        #8a6f72;
+
+  --cw: 52px; --ch: 60px; --m: 18px;
+  --slotw: calc(var(--cw) + var(--m) * 2);
+  --sloth: calc(var(--ch) + var(--m) * 2);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--d14-ink);
+  padding: 10px 0;
+}
+
+/* Barra info (Timer e Contatore) */
+.d14-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; font-size: 15px; font-weight: 700; padding: 0 4px;
+  color: var(--d14-crimson-dark);
+  font-family: 'Trebuchet MS', sans-serif;
+}
+.d14-bar .d14-time { font-variant-numeric: tabular-nums; letter-spacing: .05em; }
+.d14-bar .d14-cnt  { font-variant-numeric: tabular-nums; opacity: .9; }
+.d14-actions { display: flex; gap: 6px; }
+
+/* Bottoni */
+.d14-btn {
+  font: 700 12px 'Trebuchet MS', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: var(--d14-crimson);
+  border: 0; border-radius: 999px;
+  padding: 6px 14px; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(214, 40, 57, 0.2);
+  transition: transform 0.15s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.d14-btn:active { transform: scale(0.95); }
+.d14-btn.g { 
+  background: var(--d14-ivory-light); 
+  color: var(--d14-crimson-dark); 
+  border: 1.5px solid var(--d14-crimson); 
+  box-shadow: none;
+}
+.d14-btn:disabled { opacity: .45; cursor: default; transform: none; }
+
+/* Frame dorato del board */
+.d14-frame {
+  padding: 6px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--d14-gold), var(--d14-gold-dark));
+  box-shadow: 0 6px 18px rgba(138, 27, 42, 0.15);
+  align-self: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Board (Scacchiera chiara) */
+.d14-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, var(--cw));
+  grid-template-rows: repeat(5, var(--ch));
+  background-color: var(--d14-ivory);
+  box-shadow: inset 0 0 0 1px rgba(138, 27, 42, 0.2);
+  background-image:
+    linear-gradient(to right, rgba(138, 27, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(138, 27, 42, 0.08) 1px, transparent 1px);
+  background-size: var(--cw) var(--ch);
+  overflow: visible;
+  border-radius: 3px;
+}
+.d14-cell { position: relative; overflow: visible; }
+
+/* Peek image overlay */
+.d14-peekimg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0; transition: opacity .35s;
+  pointer-events: none;
+  z-index: 8; border-radius: 3px;
+}
+.d14-peekimg.on { opacity: 1; }
+
+/* Canvas pezzo */
+.d14-pc {
+  position: absolute;
+  left: 0; top: 0;
+  touch-action: pan-x;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(138, 27, 42, 0.3));
+}
+.d14-pc.d14-lift { filter: drop-shadow(0 8px 12px rgba(138, 27, 42, 0.4)); cursor: grabbing; }
+.d14-pc.d14-snap { animation: d14pop .35s ease-out; }
+.d14-pc.d14-no   { animation: d14shake .3s ease; }
+.d14-pc.d14-done { pointer-events: none; touch-action: none; filter: none; }
+
+@keyframes d14pop { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes d14shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Tray (Vassoio dei pezzi) */
+.d14-trayw {
+  border-radius: 10px;
+  background: var(--d14-ivory-light);
+  border: 1.5px solid var(--d14-gold-dark);
+  box-shadow: inset 0 2px 8px rgba(138, 27, 42, 0.05);
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.d14-tray {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, var(--sloth));
+  grid-auto-columns: var(--slotw);
+  gap: 4px 4px;
+  overflow-x: auto; overflow-y: hidden;
+  padding: 8px;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.d14-tray::-webkit-scrollbar { display: none; }
+
+.d14-slot {
+  position: relative;
+  width: var(--slotw);
+  height: var(--sloth);
+}
+
+/* Hint */
+.d14-hint {
+  font-style: italic;
+  font-size: 13px;
+  text-align: center;
+  color: var(--d14-muted);
+  margin: 0; padding: 0 4px;
+}
+
+/* Overlay draggato */
+.d14-dragwrap {
+  position: fixed; left: 0; top: 0;
+  pointer-events: none;
+  z-index: 9500;
+  will-change: transform;
+}
+.d14-dragwrap .d14-pc { position: absolute; left: 0; top: 0; }
+
+/* Confetti fx */
+.d14-fx {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* Win overlay (Resta scuro per contrasto e drammaticità) */
+.d14-win {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(36, 5, 16, 0.9); /* Sfondo scurissimo */
+  z-index: 9999;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.d14-win[hidden] { display: none; }
+
+.d14-card {
+  width: min(92vw, 380px);
+  max-height: 94vh; overflow: auto;
+  padding: 20px 20px 18px;
+  text-align: center;
+  border-radius: 14px;
+  background: linear-gradient(var(--d14-crimson-dark), #2f0715);
+  border: 2px solid var(--d14-gold);
+  box-shadow:
+    0 0 0 5px #2f0715,
+    0 0 0 6px rgba(246, 217, 142, 0.6),
+    0 24px 50px rgba(0,0,0,.65);
+  box-sizing: border-box;
+}
+.d14-card img {
+  width: 52%; max-width: 160px;
+  aspect-ratio: 3/4; object-fit: cover;
+  border: 4px solid var(--d14-ivory); border-bottom-width: 12px;
+  transform: rotate(-2deg);
+  box-shadow: 0 8px 18px rgba(0,0,0,.55);
+  border-radius: 2px;
+}
+.d14-card h2 {
+  font: 400 38px/1 'Pinyon Script', cursive;
+  color: var(--d14-gold);
+  margin: 14px 0 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.d14-card p {
+  font-size: 16px; line-height: 1.35; margin: 0 0 10px;
+  color: var(--d14-ivory);
+}
+.d14-card .d14-sig {
+  font: 400 26px 'Pinyon Script', cursive;
+  color: var(--d14-gold);
+  margin: 6px 0 4px;
+}
+.d14-card small {
+  display: block; opacity: .8; margin: 4px 0 14px;
+  font-size: 14px; font-style: italic;
+  color: var(--d14-ivory);
+}
+.d14-card .d14-btn { margin: 0 4px; font-size: 14px; padding: 8px 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d14-pc.d14-snap, .d14-pc.d14-no { animation: none; }
+  .d14-peekimg { transition: none; }
+}
