@@ -1,0 +1,167 @@
+/* ============================================================
+   GIORNO 3 — "Twoje piękne oczy" · palette blu
+   ============================================================ */
+:root,
+:host {
+  --eye-deep:  #144b82;
+  --eye-blue:  #2b8cee;
+  --eye-light: #63c5ff;
+  --eye-sky:   #a8dcff;
+  --eye-glow:  rgba(99, 197, 255, 0.35);
+
+  --d3-cream:  var(--cream, #fbf7f2);
+  --d3-wine:   var(--wine, #3a1d28);
+  --d3-serif:  var(--serif, Georgia, serif);
+  --d3-script: var(--script, cursive);
+}
+
+/* Card del gioco */
+.d3-game {
+  border: 2px dashed var(--eye-blue) !important;
+  background: linear-gradient(180deg, #f0f8ff 0%, var(--d3-cream) 100%);
+  padding: 16px !important;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.d3-game > b {
+  color: var(--eye-deep);
+  font-family: var(--d3-script);
+  font-size: 26px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.d3-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--d3-wine);
+  margin: 10px 0 14px;
+}
+
+/* Wrapper del video */
+.d3-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #010203;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(20, 75, 130, 0.25);
+}
+
+.d3-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #010203;
+  border-radius: inherit;
+}
+
+/* Overlay Play */
+.d3-play-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(20, 75, 130, 0.35) 0%, rgba(1, 2, 3, 0.75) 80%);
+  border: 0;
+  color: var(--d3-cream);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.d3-play-btn:hover {
+  background: radial-gradient(circle, rgba(43, 140, 238, 0.5) 0%, rgba(1, 2, 3, 0.85) 80%);
+}
+
+.d3-play-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--eye-blue), var(--eye-deep));
+  border-radius: 50%;
+  font-size: 30px;
+  color: #fff;
+  padding-left: 4px;
+  box-shadow: 0 6px 22px var(--eye-glow), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+  animation: d3pulse 2s ease-in-out infinite;
+}
+
+@keyframes d3pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 6px 22px var(--eye-glow), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 10px 30px rgba(99, 197, 255, 0.55), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Replay overlay */
+.d3-replay-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--eye-blue), var(--eye-deep));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: var(--d3-serif);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px var(--eye-glow);
+  transition: transform 0.15s ease;
+}
+
+.d3-replay-btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Contenitore iframe */
+.d3-frame-holder {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.d3-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  border-radius: inherit;
+}
+
+.d3-video-wrap.is-playing .d3-video,
+.d3-video-wrap.is-playing .d3-play-btn,
+.d3-video-wrap.is-playing .d3-replay-btn {
+  display: none;
+}
+
+/* Hint sotto il video */
+.d3-video-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--eye-deep);
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Header del modal per giorno 3 */
+.sh.C {
+  background: linear-gradient(135deg, var(--eye-light) 0%, var(--eye-deep) 100%) !important;
+  color: var(--d3-cream) !important;
+}
