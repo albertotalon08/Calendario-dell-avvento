@@ -1,0 +1,4 @@
+/* Giorno 5 – Sardegna (il gioco ha il suo CSS dentro sardegna-game.js) */
+.d5-btn{display:inline-block;margin-top:6px;padding:10px 18px;border:2px dashed #8a1b2a;border-radius:14px;background:#f2b0bd;color:#8a1b2a;font:inherit;font-weight:bold;cursor:pointer}
+.d5-btn:active{transform:scale(.97)}
+.d5-info p{margin:6px 0}
