@@ -1,0 +1,363 @@
+/* ============================================================
+   GIORNO 4: 5-MINUTES-LAKE (Video, Audio & Gioco)
+   ============================================================ */
+
+/* Contenitore Video */
+.d4-video-box {
+  background: #fff;
+  border-left: 5px solid #2b8cee;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: var(--wine);
+}
+
+.d4-video-box b {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: 24px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.d4-video-box p {
+  font-size: 13.5px;
+  margin: 0 0 10px;
+  opacity: 0.9;
+}
+
+.d4-video-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1a060c;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 6px 14px rgba(36, 4, 10, 0.2);
+}
+
+.d4-video-wrapper video {
+  width: 100%;
+  max-height: 360px;
+  display: block;
+  object-fit: contain;
+}
+
+/* Contenitore Gioco */
+.d4-game-box {
+  margin: 14px 0;
+}
+
+.d4-game-header {
+  background: #fff;
+  border-left: 5px solid var(--gold);
+  border-radius: 8px 8px 0 0;
+  padding: 10px 14px 6px;
+}
+
+.d4-game-header b {
+  font-family: var(--script);
+  font-weight: 700;
+  font-size: 24px;
+}
+
+/* ============================================================
+   STILI MINIGIOCO 5-MINUTES-LAKE (.fml)
+   ============================================================ */
+.fml {
+  --wine: #5b1426;
+  --wine2: #7a1d36;
+  --cream: #f8eedb;
+  --rose: #e8a3b5;
+  --gold: #c9a24a;
+  --ink: #3b0e1b;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 14px 20px;
+  color: var(--cream);
+  font: 16px/1.5 var(--serif, Georgia, serif);
+  background: radial-gradient(120% 80% at 50% 0, var(--wine2), var(--wine) 70%);
+  border: 1.5px solid var(--gold);
+  border-radius: 0 0 18px 18px;
+}
+
+.fml * {
+  box-sizing: border-box;
+}
+
+.fml h2,
+.fml .fml-serif {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.fml-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--rose);
+}
+
+.fml-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.fml-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+}
+
+.fml-dots i.on {
+  background: var(--rose);
+}
+
+.fml-dots i.dn {
+  background: var(--gold);
+}
+
+.fml-card {
+  margin-top: 12px;
+  padding: 20px 16px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 18px;
+  outline: 1px solid var(--gold);
+  outline-offset: -6px;
+}
+
+.fml-card h2 {
+  margin: 0 0 4px;
+  font-size: 25px;
+  line-height: 1.2;
+  color: var(--wine);
+}
+
+.fml-card p {
+  margin: 0 0 14px;
+}
+
+.fml-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fml-tile {
+  aspect-ratio: 1;
+  position: relative;
+  background: #fff8ec;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.fml-tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fml-tile path {
+  fill: var(--rose);
+  stroke: var(--wine);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.fml-tile.no {
+  opacity: 0.3;
+}
+
+.fml-tile.ok {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.fml-tile.ok::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  animation: fml-rip 1s ease-out forwards;
+}
+
+@keyframes fml-rip {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.fml-row {
+  display: flex;
+  gap: 8px;
+}
+
+.fml-in {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  background: #fff8ec;
+  color: var(--ink);
+}
+
+.fml-btn {
+  font: inherit;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background: var(--wine);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.fml-btn:disabled,
+.fml-in:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.fml button:focus-visible,
+.fml input:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.fml-pat {
+  margin: 12px 0 0;
+  font: 600 22px/1 Georgia, serif;
+  letter-spacing: 0.12em;
+  color: var(--wine);
+  text-align: center;
+}
+
+.fml-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.fml-chips button {
+  font: inherit;
+  font-size: 14px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--gold);
+  background: #fff8ec;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fml-chips button:disabled {
+  opacity: 0.3;
+  text-decoration: line-through;
+}
+
+.fml-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 8px;
+}
+
+.fml-m {
+  font: inherit;
+  font-size: 14px;
+  min-height: 56px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background: #fff8ec;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fml-m.sel {
+  outline: 3px solid var(--wine);
+}
+
+.fml-m.ok {
+  background: #f6e6b8;
+  pointer-events: none;
+}
+
+.fml-opts {
+  display: grid;
+  gap: 8px;
+}
+
+.fml-fb {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+
+.fml-fb[hidden] {
+  display: none;
+}
+
+.fml-fb b {
+  display: block;
+  font: italic 400 17px/1.35 Georgia, serif;
+}
+
+.fml-fb.bad {
+  background: #f3d3da;
+  border-color: var(--wine);
+}
+
+.fml-fb.good {
+  background: #f6e6b8;
+  border-color: var(--gold);
+}
+
+.fml-fb.hint {
+  background: #efe3cc;
+  border-color: var(--rose);
+}
+
+.fml-next {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fml-quote {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  font: italic 17px/1.5 Georgia, serif;
+  color: var(--wine);
+}
+
+.fml-rank {
+  font: italic 28px/1.2 Georgia, serif;
+  color: var(--wine);
+  margin: 0 0 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fml-tile.ok::after {
+    animation: none;
+  }
+}
